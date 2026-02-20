@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy Rabbit Music Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #feeaea, #ffc3a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+        h1 { color: #ff5c8d; margin-bottom: 10px; }
+        .lyric-box {
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.1em;
+            color: #444;
+            border-left: 5px solid #ff80ab;
+        }
+        input {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        input:focus { border-color: #ff80ab; }
+        button {
+            background: #ffffff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover { background: #ffffff; transform: scale(1.05); }
+        #result { margin-top: 20px; font-weight: 500; }
+        .music-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #f9cedc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .music-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🐰 Anatomy Rabbit</h1>
+    <p>ทายชื่อเพลงจากเนื้อร้องให้ถูก</p>
+    
+    <div id="game-area">
+        <div class="lyric-box" id="lyric-text">"กำลังโหลดโจทย์..."</div>
+        <input type="text" id="answer-input" placeholder="พิมพ์ชื่อเพลงที่นี่..." autocomplete="off">
+        <br>
+        <button onclick="checkAnswer()">ส่งคำตอบ</button>
+        <div id="result"></div>
+    </div>
+</div>
+
+<script>
+    // ข้อมูลเพลง เนื้อร้อง และลิงก์ YouTube Music
+    const songs = [
+        {
+            lyric: "เธอคือคนธรรมดาที่แสนจะพิเศษ ในโลกที่มันวุ่นวาย...",
+            answer: "ธรรมดาแสนพิเศษ",
+            link: "https://music.youtube.com/watch?v=pAnS_F_E5vI"
+        },
+        {
+            lyric: "ทิ้งความเสียใจไว้ข้างหลัง แล้วไปข้างหน้าด้วยกันนะเธอ...",
+            answer: "ขับรถเล่น",
+            link: "https://music.youtube.com/watch?v=g936P_f7C44"
+        },
+        {
+            lyric: "ขอให้โลกนี้ใจดีกับเธอเสมอไป ไม่ว่าเธอจะเจออะไร...",
+            answer: "ขอให้โลกนี้ใจดีกับเธอ",
+            link: "https://music.youtube.com/watch?v=FmN81pM06pI"
+        },
+        {
+            lyric: "ฉันก็ยังคงสงสัย ว่าทำไมหัวใจยังไม่ลืมเธอสักที...",
+            answer: "Wonder Why",
+            link: "https://music.youtube.com/watch?v=mD1_H_79u8U"
+        },
+        {
+            lyric: "สีพาสเทลที่เธอชอบใช้ มันยังคงติดอยู่ในใจของฉัน...",
+            answer: "PASTEL",
+            link: "https://music.youtube.com/watch?v=OnyU2-j4l_g"
+        }
+    ];
+
+    let currentQuestion = {};
+
+    function randomQuestion() {
+        const randomIndex = Math.floor(Math.random() * songs.length);
+        currentQuestion = songs[randomIndex];
+        document.getElementById('lyric-text').innerText = `"${currentQuestion.lyric}"`;
+        document.getElementById('answer-input').value = "";
+        document.getElementById('result').innerHTML = "";
+    }
+
+    function checkAnswer() {
+        const userInput = document.getElementById('answer-input').value.trim();
+        const resultArea = document.getElementById('result');
+
+        if (userInput === currentQuestion.answer) {
+            resultArea.innerHTML = `
+                <span style="color: green;">ถูกต้องแล้ว! ✨</span><br>
+                <a href="${currentQuestion.link}" target="_blank" class="music-link">👉 คลิกไปฟังเพลงนี้กันเลย</a><br>
+                <button onclick="randomQuestion()" style="margin-top:15px; background:#4caf50;">เล่นข้อต่อไป</button>
+            `;
+        } else {
+            resultArea.innerHTML = `<span style="color: red;">ยังไม่ใช่... ลองใหม่อีกนิดนะ 🐰</span>`;
+        }
+    }
+
+    // เริ่มเกมครั้งแรก
+    randomQuestion();
+</script>
+
+</body>
+</html>
